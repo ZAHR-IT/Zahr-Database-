@@ -23,6 +23,9 @@ This academic model represents a media add-on management system inspired by ZAHR
 5. A user may have one settings record. Each settings record belongs to exactly one user.
 6. Each settings record references one font; a font may be referenced by many settings records.
 7. Subtitle size and source priority must be positive integers.
+8. Each user has distinct priority values within each source category.
+9. The academic model supports two preferred subtitle language codes: ar and en.
+10. Source names and font names are unique within their respective catalogues.
 
 ## Proposed ER diagram
 
@@ -36,7 +39,7 @@ erDiagram
     FONTS ||--o{ USER_SETTINGS : used_in
 ```
 
-## Review before implementation
+## Review and testing
 
 - Verify the cardinalities and explain the composite keys.
 - Select appropriate MySQL data types and justify the size of every field.
@@ -52,4 +55,4 @@ erDiagram
 - Unit 4: Relations, domain constraints, entity integrity and referential integrity.
 - Lab manual: DDL, DML, SQL functions, joins and views.
 
-Status: proposed design for review; not implemented or tested yet.
+Status: MySQL table definitions and fictional sample data are available; execution in MySQL and student review are pending.
