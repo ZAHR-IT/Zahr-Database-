@@ -33,6 +33,6 @@ Status: MySQL 8.0 automated integration run passed. The table below lists expect
 
 Do not present expected output as an executed result. Keep screenshots free of connection credentials and personal information.
 
-## Preliminary relational test
+## Verified MySQL execution
 
-A local SQLite adaptation of the academic model passed 23 positive checks and 9 negative constraint checks. MySQL-specific database creation, storage engine declarations and view creation syntax were adapted for this test. This is evidence for the relational logic only; it does not establish MySQL compatibility or replace Workbench screenshots. A GitHub Actions workflow using MySQL 8.0 is provided in `.github/workflows/database-tests.yml`. The MySQL 8.0 run subsequently completed successfully: [run 47922579698](https://github.com/ZAHR-IT/Zahr-Database-/actions/runs/47922579698). All six scripts executed, seven base tables and three views were verified, all expected row counts matched, aggregate and subquery assertions passed, and nine invalid inserts were rejected with the expected MySQL error classes.
+[GitHub Actions run 47922579698](https://github.com/ZAHR-IT/Zahr-Database-/actions/runs/47922579698) completed successfully on MySQL 8.0. All six scripts executed, seven base tables and three views were verified, all expected row counts matched, the average subtitle size and two subquery/grouping assertions passed, and nine invalid inserts were rejected. Workbench screenshots are still pending.
