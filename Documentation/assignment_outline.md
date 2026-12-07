@@ -20,11 +20,11 @@ Use the MySQL types, size explanations and integrity constraints in data_diction
 
 ## Q4 — Snapshot (2 marks)
 
-Run the SQL scripts and capture actual Workbench results for the database tables. Include the EER diagram and readable result grids. The sample data and expected row counts are provided in SQL/02_insert_data.sql and testing.md. Execution and screenshots are pending.
+Run the SQL scripts and capture actual Workbench results for the database tables. Include the EER diagram and readable result grids. The sample data and expected row counts are provided in SQL/02_insert_data.sql and testing.md. Automated MySQL 8.0 execution passed ([test run](https://github.com/ZAHR-IT/Zahr-Database-/actions/runs/47922579698)); Workbench screenshots are pending.
 
 ## Remaining student work
 
 - Review and explain the design in your own words.
-- Run the scripts and resolve any execution issues.
+- Run the scripts locally in Workbench and compare results with the successful automated run.
 - Confirm the current submission instructions with the instructor.
 - Complete the official cover page, actual contribution details and screenshots locally.
