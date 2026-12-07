@@ -1,0 +1,76 @@
+name: Database tests
+
+on:
+  push:
+    paths:
+      - 'SQL/**'
+      - '.github/workflows/database-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local-test-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute SQL scripts
+        env:
+          MYSQL_PWD: local-test-password
+        run: |
+          set -e
+          for file in SQL/0[1-6]_*.sql; do
+            echo "Running $file"
+            mysql -h 127.0.0.1 -u root --batch < "$file"
+          done
+      - name: Assert row counts and query results
+        env:
+          MYSQL_PWD: local-test-password
+        run: |
+          set -e
+          query() { mysql -h 127.0.0.1 -u root -N -B zahr_management -e "$1"; }
+          test "$(query "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='zahr_management' AND table_type='BASE TABLE'")" = 7
+          test "$(query "SELECT COUNT(*) FROM information_schema.views WHERE table_schema='zahr_management'")" = 3
+          for spec in users:5 stream_sources:3 subtitle_sources:3 fonts:3 user_settings:4 user_stream_sources:6 user_subtitle_sources:6 arabic_settings:3 user_directory:5 selected_subtitle_sources:6; do
+            table=${spec%:*}
+            expected=${spec#*:}
+            test "$(query "SELECT COUNT(*) FROM $table")" = "$expected"
+            echo "PASS $table ($expected rows)"
+          done
+          test "$(query "SELECT CAST(AVG(subtitle_size) AS SIGNED) FROM user_settings")" = 24
+          test "$(query "SELECT user_id FROM users WHERE user_id NOT IN (SELECT user_id FROM user_settings)")" = 105
+          test "$(query "SELECT GROUP_CONCAT(user_id ORDER BY user_id) FROM (SELECT user_id FROM user_stream_sources GROUP BY user_id HAVING COUNT(*) > 1) t")" = 101,104
+          echo "PASS aggregate and subquery results"
+      - name: Check invalid records are rejected
+        env:
+          MYSQL_PWD: local-test-password
+        run: |
+          set -e
+          count=0
+          while IFS= read -r statement; do
+            if output=$(mysql -h 127.0.0.1 -u root zahr_management -e "$statement" 2>&1); then
+              echo "FAIL: accepted invalid record: $statement"
+              exit 1
+            fi
+            case "$output" in
+              *"ERROR 1062"*|*"ERROR 1048"*|*"ERROR 1452"*|*"ERROR 3819"*) ;;
+              *) echo "Unexpected error: $output"; exit 1 ;;
+            esac
+            count=$((count+1))
+            echo "PASS rejected invalid record: $output"
+          done < <(sed -n 's/^-- \(INSERT INTO .*\)$/\1/p' SQL/06_verification.sql)
+          test "$count" = 9
+          echo "PASS all nine negative tests"
