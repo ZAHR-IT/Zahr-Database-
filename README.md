@@ -16,12 +16,19 @@ An academic relational database project based on the general functionality of ZA
 - [Create tables](SQL/01_create_tables.sql) — MySQL schema.
 - [Insert sample data](SQL/02_insert_data.sql) — fictional records.
 
+- [Queries](SQL/03_queries.sql) — thirteen retrieval and reporting queries.
+- [Views](SQL/04_views.sql) — three views.
+- [DML examples](SQL/05_dml_examples.sql) — insert, update and delete practice.
+- [Verification](SQL/06_verification.sql) — row counts, snapshots and constraint checks.
+- [Testing plan](Documentation/testing.md) — expected results and Workbench evidence.
+- [Assignment outline](Documentation/assignment_outline.md) — mapping to the four assignment questions.
+
 ## Running the SQL
 
-Use MySQL Server 8.0.16 or later and MySQL Workbench. Connect to a local or separate academic server and run the scripts in the order listed above, once on an unused schema. Select `zahr_management` and refresh the Schemas panel.
+Use MySQL Server 8.0.16 or later and MySQL Workbench. Connect to a local or separate academic server and run SQL scripts 01 through 06 in numerical order, once on an unused schema. Select `zahr_management` and refresh the Schemas panel.
 
 ## Implementation status
 
-The initial design, table definitions and fictional sample records are available. SQL queries, views, actual MySQL execution and the final report are pending.
+The initial design, table definitions and fictional sample records are available. Query, view, DML and verification scripts are also available. Actual MySQL execution, student review, screenshots and the final report are pending.
 
 This repository is separate from the live service and must not contain real user records, passwords, API keys or production configuration.
