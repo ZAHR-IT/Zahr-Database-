@@ -29,6 +29,6 @@ Use MySQL Server 8.0.16 or later and MySQL Workbench. Connect to a local or sepa
 
 ## Implementation status
 
-The initial design, table definitions and fictional sample records are available. Query, view, DML and verification scripts are also available. Actual MySQL execution, student review, screenshots and the final report are pending.
+The initial design, table definitions and fictional sample records are available. Query, view, DML and verification scripts are also available. Automated execution on MySQL 8.0 passed: [integration test results](https://github.com/ZAHR-IT/Zahr-Database-/actions/runs/47922579698). Student review, Workbench screenshots and the final report remain pending.
 
 This repository is separate from the live service and must not contain real user records, passwords, API keys or production configuration.
