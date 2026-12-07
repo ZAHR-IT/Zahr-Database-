@@ -55,4 +55,4 @@ erDiagram
 - Unit 4: Relations, domain constraints, entity integrity and referential integrity.
 - Lab manual: DDL, DML, SQL functions, joins and views.
 
-Status: MySQL table definitions and fictional sample data are available; execution in MySQL and student review are pending.
+Status: MySQL table definitions and fictional sample data are available; automated MySQL 8.0 integration testing passed. Workbench evidence and student review remain pending.
