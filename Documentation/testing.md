@@ -32,3 +32,7 @@ Status: pending execution on MySQL Server 8.0.16 or later. The values below are 
 7. Compare observed results with the expected results above. Record any differences and corrections.
 
 Do not present expected output as an executed result. Keep screenshots free of connection credentials and personal information.
+
+## Preliminary relational test
+
+A local SQLite adaptation of the academic model passed 23 positive checks and 9 negative constraint checks. MySQL-specific database creation, storage engine declarations and view creation syntax were adapted for this test. This is evidence for the relational logic only; it does not establish MySQL compatibility or replace Workbench screenshots. A GitHub Actions workflow using MySQL 8.0 is provided in `.github/workflows/database-tests.yml`. No completed MySQL run has been verified yet.
